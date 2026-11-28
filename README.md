@@ -8,10 +8,10 @@ Try this <http://tco.tiye.me/?url=https://t.co/ftbaWdHLV0>.
 
 ### 使用者影响
 
-本候选同步到正式 Calcit CLI / `@calcit/procs` **0.48.0**，使用已发布 Skir **0.0.47**。
+本候选同步到正式 Calcit CLI / `@calcit/procs` **0.49.0**，使用已发布 Skir **0.0.47**。
 传递依赖使用正式 Router **0.12.19**、Respo **0.20.1** 和 JS-FFI **0.2.26**。服务部署前需重新安装依赖并生成 JS。
 
-服务入口直接传入声明了 IO 效果的具名请求处理器，并声明 Skir 所需的 `:state` 副作用；处理器统一返回 `PromiseHost`，缺少 URL 时通过已完成的 Promise 返回原 400 响应。Promise 的成功和失败回调使用 `RedirectField` union，分别保留状态码、文本和 Tag 键字符串 Map。响应的缺省值仍由原 JS 可空合同表示。原端口 **11029**、PM2
+服务入口直接传入声明了 IO 效果的具名请求处理器，并声明 Skir 所需的 `:state` 副作用；处理器统一返回 `PromiseHost`，缺少 URL 时通过已完成的 Promise 返回原 400 响应。Promise 的成功和失败回调使用 `RedirectField` union，分别保留状态码、文本和 Tag 键字符串 Map。成功响应省略空 body，由 Skir 保持原有空响应行为。原端口 **11029**、PM2
 工作目录、扩展协议和 HTTP 响应保持；本 PR 不合并、部署或重启服务。Node 服务没有前端，不添加 COS/CDN。
 
 缺少 url 参数仍返回 400；上游失败仍返回 500；重定向仍返回 302。上游没有 Location 时仍返回
@@ -20,7 +20,7 @@ String 转换和类型检查。Axios 对象通过受检 JS 接口验证 `get` �
 
 ### 开发与验收
 
-使用 Node 24、Yarn 4.18.0、Caps 0.1.1 和正式 Calcit 0.48.0：
+使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和正式 Calcit 0.49.0：
 
 ```sh
 caps --strict --ci
@@ -40,7 +40,7 @@ corepack yarn build
 新依赖解析等待 60 分钟，无单包豁免；immutable 复用已有 lock 解析。Actions 使用精确正式 tag，
 维护者接受 tag 可移动风险，不增加 SHA pin 检查脚本。
 
-0.46.0 的真实回环验收覆盖缺少参数、有效重定向、无 Location、上游失败四个场景，使用随机回环端口；
+0.49.0 的真实回环验收覆盖缺少参数、有效重定向、无 Location、上游失败四个场景，使用随机回环端口；
 不访问公开 t.co，不监听生产端口，也不代表生产服务或扩展安装验收。源码已迁移的端口 Option、
 query 字符串解码与空 Location 处理均保持，不改变现有接收协议。
 

@@ -74,7 +74,6 @@
                         {} (:code 302) (:message |OK)
                           :headers $ {} $ :location
                             .unwrap-or (js-nullish->option location) |
-                          :body nil
                   mapped .catch $ fn (err)
                     hint-fn $ Fn Dynamic
                       -> $ Map Tag $ JsNullish RedirectField
