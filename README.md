@@ -8,8 +8,8 @@ Try this <http://tco.tiye.me/?url=https://t.co/ftbaWdHLV0>.
 
 ### 使用者影响
 
-本候选同步到正式 Calcit CLI / `@calcit/procs` **0.53.0**，使用已发布 Skir **0.0.49**。
-Skir 仍为现有最新正式版，其传递依赖使用正式 Router **0.12.23**、Respo **0.20.5** 和 JS-FFI **0.2.31**。服务部署前需重新安装依赖并生成 JS。
+本候选同步到正式 Calcit CLI / `@calcit/procs` **0.57.0**，使用已发布 Skir **0.0.50**。
+Skir 仍为现有最新正式版，其传递依赖使用正式 Router **0.12.24**、Respo **0.20.7** 和 JS-FFI **0.2.34**。服务部署前需重新安装依赖并生成 JS。
 
 服务入口直接传入声明了 IO 效果的具名请求处理器，并声明 Skir 所需的 `:state` 副作用；处理器统一返回 `PromiseHost`，缺少 URL 时通过已完成的 Promise 返回原 400 响应。Promise 的成功和失败回调使用 `RedirectField` union，分别保留状态码、文本和 Tag 键字符串 Map。成功响应省略空 body，由 Skir 保持原有空响应行为。原端口 **11029**、PM2
 工作目录、扩展协议和 HTTP 响应保持；本 PR 不合并、部署或重启服务。Node 服务没有前端，不添加 COS/CDN。
@@ -20,7 +20,7 @@ String 转换和类型检查。Axios 对象通过受检 JS 接口验证 `get` �
 
 ### 开发与验收
 
-使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和正式 Calcit 0.53.0：
+使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和正式 Calcit 0.57.0：
 
 ```sh
 caps --strict --ci
