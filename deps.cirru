@@ -1,4 +1,4 @@
 
-{} (:calcit-version |0.61.0)
-  :version |0.0.9
-  :dependencies $ {} (|calcit-lang/skir |0.0.53)
+{} (:calcit-version |0.62.0-alpha.5)
+  :version |0.0.10
+  :dependencies $ {} (|calcit-lang/skir |0.0.54)
