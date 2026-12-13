@@ -25,7 +25,7 @@
         'MappedResponse $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait MappedResponse
             .catch $ Fn MappedResponse
-              Fn Dynamic $ -> $ Map Tag (JsNullish app.main/RedirectField)
+              Fn JsValue $ -> $ Map Tag (JsNullish app.main/RedirectField)
               -> js-ffi.shared/PromiseHost
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
@@ -75,7 +75,7 @@
                           :headers $ {} $ :location
                             .unwrap-or (js-nullish->option location) |
                   mapped .catch $ fn (err)
-                    hint-fn $ Fn Dynamic
+                    hint-fn $ Fn JsValue
                       -> $ Map Tag $ JsNullish RedirectField
                       :features :js-ffi
                     let
