@@ -62,11 +62,11 @@
                     client $ js-cast axios 'app.main/Axios
                     options $ js-object (:maxRedirects 0)
                       :validateStatus $ fn (status)
-                        hint-fn $ Fn Number $ -> Bool
+                        fn-type $ Fn Number $ -> Bool
                         and (>= status 200) (< status 500)
                     pending $ client .get url options
                     mapped $ pending .then $ fn (response)
-                      hint-fn $ Fn Response
+                      fn-type $ Fn Response
                         -> $ Map Tag $ JsNullish RedirectField
                         :features :js-ffi
                       let
@@ -75,7 +75,7 @@
                           :headers $ {} $ :location
                             .unwrap-or (js-nullish->option location) |
                   mapped .catch $ fn (err)
-                    hint-fn $ Fn JsValue
+                    fn-type $ Fn JsValue
                       -> $ Map Tag $ JsNullish RedirectField
                       :features :js-ffi
                     let
