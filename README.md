@@ -6,6 +6,8 @@ T.CO Redirect
 
 Try this <http://tco.tiye.me/?url=https://t.co/ftbaWdHLV0>.
 
+Source: <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/tco-redirect" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 ### 使用者影响
 
 本候选同步到 Calcit CLI / `@calcit/procs` **0.62.0-alpha.5**，使用已发布 Skir **0.0.54**。
